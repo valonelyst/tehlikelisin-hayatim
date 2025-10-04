@@ -1,0 +1,221 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="tr"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</p>
+<p class="p1">&lt;title&gt;SYS.KEDI • LOVE.SCANNER — HACK MODE&lt;/title&gt;</p>
+<p class="p1">&lt;link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>:root{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--bg-1:#020204;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--panel:#071014;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--neon:#00ff9c;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--accent:#ff3366;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--muted:#8daaa0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--glass: rgba(255,255,255,0.03);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>html,body{height:100%;margin:0;font-family:'Share Tech Mono', monospace;background:linear-gradient(180deg,#000 0%, #04101a 100%);color:var(--neon);overflow:hidden}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#matrixCanvas{position:fixed;inset:0;z-index:0;opacity:0.14;filter:blur(0.6px)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.wrap{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.terminal{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:520px;max-width:96%;background:linear-gradient(180deg, rgba(6,8,10,0.8), rgba(8,12,18,0.6));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border:1px solid rgba(0,255,156,0.06);padding:18px;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,0.7);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>backdrop-filter: blur(6px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.title h1{font-size:13px;margin:0;color:var(--muted);letter-spacing:1px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.leds{display:flex;gap:6px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.led{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,0.05)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.led.green{background:var(--neon);box-shadow:0 0 10px var(--neon)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.screen{background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.12));padding:14px;border-radius:8px;border:1px solid rgba(255,255,255,0.02)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>label{display:block;color:var(--muted);font-size:12px;margin-top:8px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>input[type="text"], input[type="number"]{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:100%;padding:10px 12px;margin-top:6px;font-family:inherit;font-size:13px;background:transparent;color:var(--neon);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border:1px solid rgba(0,255,156,0.05);border-radius:8px;outline:none;caret-color:var(--accent)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.row{display:flex;gap:8px;margin-top:12px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>button{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(255,255,255,0.02));color:var(--neon);cursor:pointer;font-weight:700}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>button.primary{border-left:3px solid var(--neon)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>button.warn{border-left:3px solid var(--accent);color:var(--accent)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.result{margin-top:14px;padding:12px;border-radius:8px;min-height:84px;background:linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.12));border:1px solid rgba(255,255,255,0.02);position:relative;overflow:hidden}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.glitch{position:absolute;left:-10%;top:-10%;width:140%;height:140%;background-image:linear-gradient(90deg, transparent 20%, rgba(0,255,156,0.02) 50%, transparent 80%);mix-blend-mode:screen;opacity:0.25;transform:skewY(-2deg);pointer-events:none;animation:glitch 3s infinite linear}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@keyframes glitch{0%{transform:translateX(-100%) skewY(-1deg)}50%{transform:translateX(0%) skewY(1deg)}100%{transform:translateX(100%) skewY(-1deg)}}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.big{font-size:14px;color:var(--neon);line-height:1.25}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.sub{font-size:11px;color:var(--muted);margin-top:8px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.cat-img{width:100%;margin-top:10px;border-radius:6px;display:none;border:1px solid rgba(0,255,156,0.03)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.log{font-size:11px;color:#7df6c6;margin-top:8px;white-space:pre-wrap}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.footer{margin-top:8px;font-size:11px;color:var(--muted);text-align:center}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;canvas id="matrixCanvas"&gt;&lt;/canvas&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="terminal" role="application" aria-label="Kedi Sevgisi Terminal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="title"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;SYS.KEDI • LOVE.SCANNER — HACK MODE&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="leds"&gt;&lt;div class="led green"&gt;&lt;/div&gt;&lt;div class="led"&gt;&lt;/div&gt;&lt;div class="led"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;label for="name"&gt;Operatör adı&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input id="name" type="text" placeholder="Adın (örn: Mert)" autocomplete="off" maxlength="24"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;label for="percent"&gt;Bugün beni yüzde kaç sevdin? (%)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input id="percent" type="number" min="0" max="100" placeholder="0 - 100" inputmode="numeric"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="primary" id="launchBtn"&gt;LAUNCH SCAN&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="resetBtn"&gt;RESET&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="result" id="result"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="glitch" aria-hidden="true"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="big" id="resultText"&gt;SYSTEM: Bekleniyor — adını ve yüzdelik değerini girip LAUNCH SCAN'a bas.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="sub" id="resultSub"&gt;[LOG] Idle&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;img id="catImg" class="cat-img" src="" alt="kedi sonucu"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="log" id="devLog"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="footer"&gt;Güvenlik: Webhook URL gizlidir, dikkatli ol.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">/* MATRIX RAIN */</p>
+<p class="p1">const canvas = document.getElementById('matrixCanvas');</p>
+<p class="p1">const ctx = canvas.getContext('2d');</p>
+<p class="p1">let W = canvas.width = innerWidth;</p>
+<p class="p1">let H = canvas.height = innerHeight;</p>
+<p class="p1">const letters = "01";</p>
+<p class="p1">const fontSize = 14;</p>
+<p class="p1">const cols = Math.floor(W / fontSize);</p>
+<p class="p1">const drops = [];</p>
+<p class="p1">for(let x=0; x&lt;cols; x++) drops[x] = Math.random()*H;</p>
+<p class="p1">function draw(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.fillStyle = "rgba(0,0,0,0.07)";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.fillRect(0,0,W,H);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.fillStyle = "#00ff9c";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.font = fontSize + "px monospace";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let i=0; i&lt;drops.length; i++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const text = letters[Math.floor(Math.random()*letters.length)];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.fillText(text, i*fontSize, drops[i]*fontSize);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(drops[i]*fontSize &gt; H &amp;&amp; Math.random() &gt; 0.975) drops[i] = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>drops[i] += 0.9;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p1">setInterval(draw, 50);</p>
+<p class="p1">window.addEventListener('resize', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>W = canvas.width = innerWidth;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>H = canvas.height = innerHeight;</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">/* SELECTORS */</p>
+<p class="p1">const nameEl = document.getElementById('name');</p>
+<p class="p1">const percentEl = document.getElementById('percent');</p>
+<p class="p1">const launchBtn = document.getElementById('launchBtn');</p>
+<p class="p1">const resetBtn = document.getElementById('resetBtn');</p>
+<p class="p1">const resultText = document.getElementById('resultText');</p>
+<p class="p1">const resultSub = document.getElementById('resultSub');</p>
+<p class="p1">const devLog = document.getElementById('devLog');</p>
+<p class="p1">const catImg = document.getElementById('catImg');</p>
+<p class="p2"><br></p>
+<p class="p1">/* Send to Discord using your webhook */</p>
+<p class="p1">async function sendToDiscord(payload) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const webhookUrl = "https://discord.com/api/webhooks/1424010905292898496/FOdIVrLv-b9tz9QNanZre4nom1NPivm86wMXSUdwnWcMpNvVjdoJQPf6N_Jh9K6dXMrK";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const body = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>content: `🔔 **Kedi Sevgisi Bildirimi**\n**Operatör:** ${payload.name}\n**Sevgi:** ${payload.percent}%\n**Durum:** ${payload.result}`</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const res = await fetch(webhookUrl, {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>method: "POST",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>headers: {"Content-Type":"application/json"},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>body: JSON.stringify(body)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>console.log("Discord bildirim gönderildi:", res.status);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>console.error("Webhook hatası:", err);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Scan logic */</p>
+<p class="p1">function runScan(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const name = nameEl.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const percentStr = percentEl.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>devLog.textContent = "";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>catImg.style.display = "none";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!name || percentStr === ""){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>resultText.textContent = "ERROR: Operatör / yüzde eksik. Girdi tamamlanmalı.";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>resultSub.textContent = "[ERR] missing fields";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const percent = Number(percentStr);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(Number.isNaN(percent) || percent &lt; 0 || percent &gt; 100){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>resultText.textContent = "ERROR: Geçersiz yüzde (0-100 arası olmalı).";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>resultSub.textContent = "[ERR] invalid percent";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>resultText.textContent = "TARANIYOR — analiz çalışıyor...";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>resultSub.textContent = "Kedi çekirdeği analiz ediliyor...";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>devLog.textContent = "Başlat: " + new Date().toLocaleTimeString();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let headline="", sub="", img="";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(percent === 100){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>headline = `KABUL: ${name.toUpperCase()} — Aşk protokolü %100 kilitlendi. ACCESS GRANTED.`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>sub = "Kedi onayı alındı.";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>img = "https://i.postimg.cc/T3zMRzQB/IMG-0268.png";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else if(percent &gt;= 50){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>headline = `UYARI: ${name} — Sevgi dengesi orta (%${percent}).`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>sub = "Kedi seni izliyor.";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>img = "https://i.postimg.cc/P5pnnXbm/IMG-0267.png";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>headline = `ALARM: ${name.toUpperCase()} — Sevgi kritik (%${percent}).`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>sub = "Kedi seni görmezden gelebilir.";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>img = "https://i.postimg.cc/R0wrqgDh/IMG-0266.png";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>resultText.textContent = headline;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>resultSub.textContent = sub;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>catImg.src = img;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>catImg.style.display = 'block';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const payload = {name, percent, result: headline, ts: (new Date()).toISOString()};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>sendToDiscord(payload);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}, 800 + Math.random() * 600);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">launchBtn.addEventListener('click', runScan);</p>
+<p class="p1">resetBtn.addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>nameEl.value = ""; percentEl.value = "";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>resultText.textContent = "SYSTEM: Bekleniyor — adını ve yüzdelik değerini girip LAUNCH SCAN'a bas.";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>resultSub.textContent = "[LOG] Idle";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>devLog.textContent = "";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>catImg.style.display = 'none';</p>
+<p class="p1">});</p>
+<p class="p1">percentEl.addEventListener('keypress', (e)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(e.key === "Enter") runScan();</p>
+<p class="p1">});</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
